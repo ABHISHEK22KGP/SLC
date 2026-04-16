@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Singhal Law Classes | #1 Judiciary Coaching in Jaipur</title>
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    :root {
+      --primary: #0b2b40;
+      --primary-dark: #06212e;
+      --secondary: #d4af37;
+      --secondary-light: #f3e5ab;
+      --card-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.02);
+      --hover-transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(105deg, var(--primary) 0%, #1a4a60 100%);
+      color: white;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 48px;
+      text-decoration: none;
+      transition: var(--hover-transition);
+      border: none;
+      letter-spacing: -0.2px;
+      box-shadow: 0 8px 18px -6px rgba(11,43,64,0.25);
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      background: linear-gradient(105deg, #06212e, #0f3b4f);
+      box-shadow: 0 18px 28px -10px rgba(11,43,64,0.4);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 48px;
+      text-decoration: none;
+      border: 2px solid var(--primary);
+      transition: var(--hover-transition);
+      font-size: 0.9rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--secondary);
+      color: #1e2a2e;
+      box-shadow: 0 6px 14px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      background: #c7a52a;
+      color: #0a1c1f;
+    }
+
+    /* Navbar - Responsive with Hamburger */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      z-index: 1000;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #0b2b40 20%, #1f5e6e 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+    }
+
+    /* Desktop Navigation Links */
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e293b;
+      transition: 0.25s ease;
+      position: relative;
+      font-size: 0.95rem;
+    }
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2.5px;
+      background: var(--secondary);
+      transition: 0.3s ease;
+      border-radius: 4px;
+    }
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+
+    /* Hamburger Menu Button (Hidden on Desktop) */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: 0.2s;
+      padding: 8px;
+    }
+    .hamburger:hover {
+      color: var(--secondary);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 75%;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(11, 43, 64, 0.98);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+    }
+    .mobile-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.3rem;
+      font-weight: 600;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+      transition: 0.2s;
+    }
+    .mobile-menu a:hover {
+      color: var(--secondary);
+      padding-left: 8px;
+    }
+    .mobile-menu .close-menu {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      align-self: flex-end;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .mobile-menu .btn-outline-mobile {
+      background: transparent;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      text-align: center;
+      border-radius: 40px;
+      padding: 12px;
+      font-size: 1.1rem;
+      margin-top: 20px;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1999;
+      display: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 50px 0 60px;
+      background: radial-gradient(circle at 90% 10%, rgba(212,175,55,0.04) 0%, #ffffff 70%);
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1.2;
+      min-width: 280px;
+    }
+    .hero-badge {
+      background: rgba(212, 175, 55, 0.12);
+      color: #b8860b;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: #0b2b40;
+      margin-bottom: 16px;
+    }
+    .hero-highlight {
+      color: var(--secondary);
+      border-bottom: 3px solid #e6bf4b;
+      display: inline-block;
+    }
+    .hero-desc {
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      color: #2c3e42;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .stat-item h3 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .hero-right {
+      flex: 0.9;
+      min-width: 280px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      border-radius: 32px;
+      box-shadow: var(--card-shadow);
+      padding: 28px 24px;
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+    .enquiry-form input, .enquiry-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 32px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .enquiry-form input:focus, .enquiry-form textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+    }
+
+    section {
+      padding: 60px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 6vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #0b2b40, #1f4d5c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .section-sub {
+      text-align: center;
+      color: #475569;
+      max-width: 680px;
+      margin: 0 auto 40px;
+      font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.05);
+      transition: var(--hover-transition);
+      border: 1px solid #edf2f7;
+      text-align: center;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--secondary);
+    }
+    .feature-icon {
+      background: linear-gradient(135deg, #eef2ff, #e9f0f5);
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      margin: 0 auto 20px;
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .founder-section {
+      background: linear-gradient(112deg, #faf7f0 0%, #ffffff 100%);
+    }
+    .founder-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: center;
+    }
+    .founder-image {
+      flex: 1;
+      min-width: 240px;
+      text-align: center;
+    }
+    .founder-img-wrapper {
+      width: min(280px, 70vw);
+      height: min(280px, 70vw);
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d9c8a7, #b89f60);
+      padding: 6px;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.25);
+    }
+    .founder-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid white;
+      background: #e2e8f0;
+      display: block;
+    }
+    .founder-bio {
+      flex: 1.5;
+      min-width: 260px;
+    }
+    .founder-quote {
+      font-style: italic;
+      border-left: 4px solid var(--secondary);
+      padding-left: 20px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+
+    .courses-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .course-badge {
+      background: white;
+      border-radius: 60px;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid #eef2ff;
+      transition: var(--hover-transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 22px;
+      transition: all 0.3s ease;
+      border: 1px solid #f0f2f5;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--secondary);
+    }
+    .rating {
+      color: #f5b042;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .contact-premium {
+      background: linear-gradient(115deg, #ffffff 0%, #fef7e6 100%);
+      border-radius: 36px;
+      padding: 36px 28px;
+      box-shadow: var(--card-shadow);
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .contact-details-bottom {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: space-between;
+      border-top: 2px dashed #e9dbc3;
+      padding-top: 28px;
+    }
+
+    footer {
+      background: #0b1c24;
+      color: #cddfe7;
+      padding: 44px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 36px;
+      margin-bottom: 32px;
+    }
+    .social-icons a {
+      background: #1e3a4a;
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      transition: 0.2s;
+      color: white;
+      text-decoration: none;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #1f4457;
+      padding-top: 24px;
+      font-size: 0.8rem;
+    }
+
+    /* Responsive: Mobile Styles */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: block;
+      }
+      .hero {
+        padding: 40px 0 50px;
+      }
+      .hero-grid {
+        gap: 32px;
+      }
+      section {
+        padding: 48px 0;
+      }
+      .contact-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .contact-details-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .btn-primary, .btn-outline {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-stats {
+        gap: 16px;
+      }
+      .course-badge {
+        padding: 8px 18px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>Singhal Law Classes</h1>
+      <span><i class="fas fa-scale-balanced"></i> Rajasthan’s Judiciary Hub</span>
+    </div>
+    <!-- Hamburger Button (visible on mobile) -->
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <!-- Desktop Nav Links -->
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#founder">Founder</a>
+      <a href="#courses">Courses</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="btn-outline" style="padding: 6px 18px;">Free Counselling</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenuBtn"><i class="fas fa-times"></i></button>
+  <a href="#">🏠 Home</a>
+  <a href="#about">📖 About</a>
+  <a href="#founder">👨‍🏫 Founder</a>
+  <a href="#courses">📚 Courses</a>
+  <a href="#testimonials">⭐ Reviews</a>
+  <a href="#contact" class="btn-outline-mobile">🎓 Free Counselling</a>
+</div>
+
+<main>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-gavel"></i> Since 2012 | 15+ RJS Rankers</div>
+        <h1>Best RJS & Judicial <span class="hero-highlight">Coaching in Jaipur</span></h1>
+        <p class="hero-desc">Proven legacy of 1500+ selections. India’s most advanced judiciary prep with offline + hybrid mode.</p>
+        <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Book Free Mentorship</a>
+        <div class="hero-stats">
+          <div class="stat-item"><h3>12+</h3><p>Years</p></div>
+          <div class="stat-item"><h3>1850+</h3><p>Selections</p></div>
+          <div class="stat-item"><h3>99%</h3><p>Success</p></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <h3><i class="fas fa-headset"></i> Get Personalized Guidance</h3>
+        <p style="margin-bottom: 18px;">Limited seats for RJS 2026</p>
+        <form class="enquiry-form" id="quickForm">
+          <input type="text" placeholder="Full name" required>
+          <input type="tel" placeholder="Mobile number" required>
+          <input type="email" placeholder="Email ID">
+          <textarea rows="2" placeholder="Target exam: RJS / APO / JLO"></textarea>
+          <button type="submit" class="btn-primary" style="width:100%;">Submit <i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- About + Features -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Why Future Judges Trust Us</h2>
+      <div class="section-sub">Legacy of excellence & 360° judicial mentorship</div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Top Legal Faculty</h3><p>Rajasthan’s finest ex-judges & scholars.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-book-journal-whills"></i></div><h3>Daily Answer Writing</h3><p>Personal feedback & model answers.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-file-alt"></i></div><h3>All India Mock Tests</h3><p>In-depth performance analytics.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-user-graduate"></i></div><h3>Mentorship by Dr. Singhal</h3><p>Personal doubt sessions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section id="founder" class="founder-section">
+    <div class="container founder-wrapper">
+      <div class="founder-image">
+        <div class="founder-img-wrapper">
+          <img class="founder-img" src="founder_image.jpg" alt="Dr. Sunil Singhal" onerror="this.src='https://placehold.co/400x400/0b2b40/ffffff?text=Dr.+Sunil+Singhal'">
+        </div>
+        <div style="margin-top: 16px;"><span style="background:#0b2b40; color:#f3e5ab; padding:4px 14px; border-radius:60px; font-size:0.75rem;"><i class="fas fa-award"></i> Ph.D, LL.M</span></div>
+      </div>
+      <div class="founder-bio">
+        <h2>Dr. Sunil Singhal</h2>
+        <div style="color:var(--secondary); font-weight:700;">Founder-Director | Judiciary Mentor</div>
+        <p style="margin: 12px 0;">12+ years of exclusive judicial coaching, shaping 50+ RJS rankers and countless APO, JLO officers.</p>
+        <div class="founder-quote">“My mission is to make every aspirant a fearless judge.”</div>
+        <a href="#" class="btn-outline" style="border-color: var(--secondary); color: var(--secondary);"><i class="fab fa-linkedin"></i> Connect</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <div class="container">
+      <h2 class="section-title">Specialized Programs</h2>
+      <div class="courses-grid">
+        <div class="course-badge"><i class="fas fa-balance-scale"></i> RJS (Prelims+Mains)</div>
+        <div class="course-badge"><i class="fas fa-user-shield"></i> APO</div>
+        <div class="course-badge"><i class="fas fa-file-signature"></i> JLO</div>
+        <div class="course-badge"><i class="fas fa-chart-line"></i> Test Series</div>
+        <div class="course-badge"><i class="fas fa-laptop-code"></i> Hybrid Mode</div>
+        <div class="course-badge"><i class="fas fa-database"></i> Legal Updates</div>
+      </div>
+      <div style="text-align:center; margin-top: 40px;">
+        <a href="#" class="btn-primary btn-gold"><i class="fas fa-download"></i> Syllabus PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" style="background: #fefcf7;">
+    <div class="container">
+      <h2 class="section-title">Student Reviews</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card"><i class="fas fa-quote-left" style="color:#d4af37;"></i><div class="rating">★★★★★</div><p class="testimonial-text">“Cracked RJS in first attempt. Faculty support is unmatched!”</p><div class="testimonial-name">— Dr. Kavita Soni, RJS</div></div>
+        <div class="testimonial-card"><i class="fas fa-quote-left" style="color:#d4af37;"></i><div class="rating">★★★★★</div><p class="testimonial-text">“Best decision of my life. Mock interviews with Dr. Singhal are world-class.”</p><div class="testimonial-name">— Rohan Mathur, APO</div></div>
+        <div class="testimonial-card"><i class="fas fa-quote-left" style="color:#d4af37;"></i><div class="rating">★★★★½</div><p class="testimonial-text">“Incredible mentorship and precise study material.”</p><div class="testimonial-name">— Nidhi Sharma, JLO</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact-premium">
+      <div class="contact-flex">
+        <div><h2 style="font-size: clamp(1.5rem,5vw,2rem);">Begin Your Journey</h2><p>Limited seats for 2026 batch.</p></div>
+        <div><a href="#" class="btn-primary btn-gold"><i class="fab fa-whatsapp"></i> +91-9829045678</a> <a href="#" class="btn-outline">Register →</a></div>
+      </div>
+      <div class="contact-details-bottom">
+        <div><i class="fas fa-map-marker-alt"></i> Near Rajasthan High Court, Jaipur</div>
+        <div><i class="fas fa-phone-alt"></i> 0141-4081234, +91-9829045678</div>
+        <div><i class="fas fa-envelope"></i> support@singhallawclasses.com</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Singhal Law Classes</h4><p>Rajasthan's premier judiciary coaching.</p></div>
+      <div><h4>Quick Links</h4><p><a href="#" style="color:#b9d9e8;">Home</a><br><a href="#founder" style="color:#b9d9e8;">Founder</a></p></div>
+      <div><h4>Programs</h4><p>RJS | APO | JLO | Test Series</p></div>
+      <div><h4>Connect</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+    </div>
+    <div class="copyright">© 2025 Singhal Law Classes | All Rights Reserved</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile Menu Logic
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const overlay = document.getElementById('overlay');
+  const closeBtn = document.getElementById('closeMenuBtn');
+
+  function openMenu() {
+    mobileMenu.style.right = '0';
+    overlay.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    mobileMenu.style.right = '-100%';
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  hamburger.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  overlay.addEventListener('click', closeMenu);
+  // Close menu when clicking on a link inside mobile menu
+  const mobileLinks = mobileMenu.querySelectorAll('a');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      closeMenu();
+      // smooth scroll to target if it's an anchor
+      const hash = link.getAttribute('href');
+      if (hash && hash !== '#' && hash.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  // Form submission
+  document.getElementById('quickForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('✅ Thank you! Our counsellor will call you within 2 hours.');
+    this.reset();
+  });
+</script>
+</body>
+</html>
